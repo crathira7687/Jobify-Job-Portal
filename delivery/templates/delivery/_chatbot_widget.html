@@ -1,0 +1,524 @@
+{% if request.session.username %}
+<div id="jobify-chatbot-root"
+     data-history-url="{% url 'chatbot_history' %}"
+     data-message-url="{% url 'chatbot_message' %}"
+     data-stream-url="{% url 'chatbot_stream' %}"
+     data-clear-url="{% url 'chatbot_clear' %}">
+
+    <div style="display: none;">{% csrf_token %}</div>
+
+    <style>
+        #jobify-chatbot-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            background: linear-gradient(135deg, #172b4d 0%, #245b96 100%);
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(23, 43, 77, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #jobify-chatbot-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(23, 43, 77, 0.36);
+        }
+
+        #jobify-chatbot-window {
+            position: fixed;
+            bottom: 94px;
+            right: 24px;
+            z-index: 9999;
+            width: 380px;
+            max-width: calc(100vw - 24px);
+            height: 520px;
+            max-height: calc(100vh - 120px);
+            background: #ffffff;
+            border: 1px solid #d7e0ec;
+            border-radius: 14px;
+            box-shadow: 0 16px 40px rgba(23, 43, 77, 0.22);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        #jobify-chatbot-window.open {
+            display: flex;
+        }
+
+        .jcb-header {
+            background: linear-gradient(135deg, #172b4d 0%, #245b96 100%);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .jcb-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .jcb-title {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.2px;
+        }
+
+        .jcb-subtitle {
+            font-size: 11px;
+            color: #cfe0f5;
+        }
+
+        .jcb-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .jcb-icon-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .jcb-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .jcb-messages {
+            flex: 1;
+            padding: 14px;
+            background: #f3f6fb;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .jcb-bubble {
+            max-width: 84%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .jcb-bubble.bot {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #172b4d;
+            border: 1px solid #dfe6f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .jcb-bubble.user {
+            align-self: flex-end;
+            background: #245b96;
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .jcb-bubble.error {
+            align-self: flex-start;
+            background: #fde9e9;
+            color: #9f222e;
+            border: 1px solid #f5c2c7;
+            border-bottom-left-radius: 4px;
+        }
+
+        .jcb-typing {
+            display: none;
+            align-self: flex-start;
+            background: #ffffff;
+            border: 1px solid #dfe6f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #5c6b80;
+            margin: 0 14px 8px;
+        }
+
+        .jcb-typing.active {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .jcb-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #245b96;
+            animation: jcbBounce 1.2s infinite ease-in-out;
+        }
+
+        .jcb-dot:nth-child(2) { animation-delay: 0.2s; }
+        .jcb-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes jcbBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .jcb-input-bar {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            background: #ffffff;
+            border-top: 1px solid #e1e7ef;
+            align-items: center;
+        }
+
+        #jobify-chatbot-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cfd8e3;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #172b4d;
+            outline: none;
+            margin: 0;
+        }
+
+        #jobify-chatbot-input:focus {
+            border-color: #245b96;
+        }
+
+        #jobify-chatbot-send {
+            background: #172b4d;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: auto;
+            margin: 0;
+        }
+
+        #jobify-chatbot-send:hover:not(:disabled) {
+            background: #245b96;
+        }
+
+        #jobify-chatbot-send:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 600px) {
+            #jobify-chatbot-toggle {
+                bottom: 16px;
+                right: 16px;
+                width: 54px;
+                height: 54px;
+            }
+
+            #jobify-chatbot-window {
+                right: 10px;
+                left: 10px;
+                bottom: 80px;
+                width: auto;
+                max-width: none;
+                height: 70vh;
+            }
+        }
+    </style>
+
+    <button type="button"
+            id="jobify-chatbot-toggle"
+            aria-label="Open Jobify AI Assistant"
+            title="Jobify AI Assistant">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <section id="jobify-chatbot-window" aria-label="Jobify AI Assistant Chat Window">
+        <div class="jcb-header">
+            <div class="jcb-title-wrap">
+                <span class="jcb-title">Jobify AI Assistant</span>
+                <span class="jcb-subtitle" id="jobify-chatbot-role">Virtual Job Assistant</span>
+            </div>
+            <div class="jcb-header-actions">
+                <button type="button" class="jcb-icon-btn" id="jobify-chatbot-clear" title="Clear Chat">Clear</button>
+                <button type="button" class="jcb-icon-btn" id="jobify-chatbot-close" aria-label="Close Chat">&times;</button>
+            </div>
+        </div>
+
+        <div class="jcb-messages" id="jobify-chatbot-messages"></div>
+
+        <div class="jcb-typing" id="jobify-chatbot-typing">
+            <span>AI is thinking</span>
+            <span class="jcb-dot"></span>
+            <span class="jcb-dot"></span>
+            <span class="jcb-dot"></span>
+        </div>
+
+        <form class="jcb-input-bar" id="jobify-chatbot-form">
+            <input type="text"
+                   id="jobify-chatbot-input"
+                   placeholder="Ask about jobs, applications, or career tips..."
+                   maxlength="1000"
+                   autocomplete="off">
+            <button type="submit" id="jobify-chatbot-send">Send</button>
+        </form>
+    </section>
+
+    <script>
+        (function () {
+            const root = document.getElementById("jobify-chatbot-root");
+            if (!root) return;
+
+            const toggleBtn = document.getElementById("jobify-chatbot-toggle");
+            const closeBtn = document.getElementById("jobify-chatbot-close");
+            const clearBtn = document.getElementById("jobify-chatbot-clear");
+            const chatWindow = document.getElementById("jobify-chatbot-window");
+            const messagesEl = document.getElementById("jobify-chatbot-messages");
+            const typingEl = document.getElementById("jobify-chatbot-typing");
+            const roleEl = document.getElementById("jobify-chatbot-role");
+            const formEl = document.getElementById("jobify-chatbot-form");
+            const inputEl = document.getElementById("jobify-chatbot-input");
+            const sendBtn = document.getElementById("jobify-chatbot-send");
+
+            const historyUrl = root.dataset.historyUrl;
+            const messageUrl = root.dataset.messageUrl;
+            const streamUrl = root.dataset.streamUrl;
+            const clearUrl = root.dataset.clearUrl;
+            const welcomeText = "Hello! Welcome to Jobify AI Assistant. How can I help you today?";
+            const openStateKey = "jobify_chatbot_open";
+            let historyLoaded = false;
+
+            function getCsrfToken() {
+                const input = root.querySelector('input[name="csrfmiddlewaretoken"]');
+                if (input && input.value) return input.value;
+                const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+                return match ? decodeURIComponent(match[1]) : "";
+            }
+
+            function appendBubble(text, kind) {
+                const div = document.createElement("div");
+                div.className = "jcb-bubble " + kind;
+                div.textContent = text;
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+                return div;
+            }
+
+            function renderHistory(history, welcomeMsg) {
+                messagesEl.innerHTML = "";
+                appendBubble(welcomeMsg || welcomeText, "bot");
+                if (Array.isArray(history)) {
+                    history.forEach(function (item) {
+                        if (!item || !item.content) return;
+                        appendBubble(item.content, item.role === "user" ? "user" : "bot");
+                    });
+                }
+            }
+
+            async function loadHistory() {
+                if (historyLoaded) return;
+                try {
+                    const res = await fetch(historyUrl, { credentials: "same-origin" });
+                    if (!res.ok) {
+                        renderHistory([], welcomeText);
+                        return;
+                    }
+                    const data = await res.json();
+                    if (data.role === "administrator") {
+                        roleEl.textContent = "Administrator Assistant";
+                    } else {
+                        roleEl.textContent = "Job Seeker Assistant";
+                    }
+                    renderHistory(data.history || [], data.welcome_message || welcomeText);
+                    historyLoaded = true;
+                } catch (_err) {
+                    renderHistory([], welcomeText);
+                }
+            }
+
+            function setOpen(shouldOpen) {
+                if (shouldOpen) {
+                    chatWindow.classList.add("open");
+                    sessionStorage.setItem(openStateKey, "1");
+                    loadHistory();
+                    setTimeout(function () { inputEl.focus(); }, 50);
+                } else {
+                    chatWindow.classList.remove("open");
+                    sessionStorage.setItem(openStateKey, "0");
+                }
+            }
+
+            toggleBtn.addEventListener("click", function () {
+                setOpen(!chatWindow.classList.contains("open"));
+            });
+
+            closeBtn.addEventListener("click", function () {
+                setOpen(false);
+            });
+
+            clearBtn.addEventListener("click", async function () {
+                try {
+                    const res = await fetch(clearUrl, {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "X-CSRFToken": getCsrfToken(),
+                            "Content-Type": "application/json"
+                        },
+                        body: "{}"
+                    });
+                    const data = await res.json();
+                    renderHistory([], data.welcome_message || welcomeText);
+                } catch (_err) {
+                    renderHistory([], welcomeText);
+                }
+            });
+
+            async function streamResponse(text) {
+                const res = await fetch(streamUrl, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-CSRFToken": getCsrfToken(),
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const contentType = (res.headers.get("content-type") || "").toLowerCase();
+                if (!res.ok || !res.body || contentType.indexOf("text/event-stream") === -1) {
+                    const data = await res.json().catch(function () { return {}; });
+                    appendBubble(data.error || "Unable to get a response right now.", "error");
+                    return;
+                }
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder("utf-8");
+                let buffer = "";
+                let botBubble = null;
+                let gotError = false;
+
+                function handleEventBlock(block) {
+                    if (!block.trim()) return;
+                    let eventName = "message";
+                    const dataLines = [];
+                    block.split(/\r?\n/).forEach(function (line) {
+                        if (line.indexOf("event:") === 0) {
+                            eventName = line.slice(6).trim();
+                        } else if (line.indexOf("data:") === 0) {
+                            dataLines.push(line.slice(5).trim());
+                        }
+                    });
+                    if (!dataLines.length) return;
+
+                    let payload = {};
+                    try {
+                        payload = JSON.parse(dataLines.join("\n"));
+                    } catch (_e) {
+                        return;
+                    }
+
+                    if (eventName === "token" && payload.token) {
+                        typingEl.classList.remove("active");
+                        if (!botBubble) {
+                            botBubble = appendBubble("", "bot");
+                        }
+                        botBubble.textContent += payload.token;
+                        messagesEl.scrollTop = messagesEl.scrollHeight;
+                    } else if (eventName === "error") {
+                        gotError = true;
+                        typingEl.classList.remove("active");
+                        appendBubble(payload.error || "Unable to generate a response.", "error");
+                    } else if (eventName === "done" && !botBubble && payload.reply && !gotError) {
+                        typingEl.classList.remove("active");
+                        botBubble = appendBubble(payload.reply, "bot");
+                    }
+                }
+
+                while (true) {
+                    const result = await reader.read();
+                    if (result.done) break;
+                    buffer += decoder.decode(result.value, { stream: true });
+                    const parts = buffer.split(/\r?\n\r?\n/);
+                    buffer = parts.pop() || "";
+                    parts.forEach(handleEventBlock);
+                }
+
+                if (buffer.trim()) {
+                    handleEventBlock(buffer);
+                }
+            }
+
+            formEl.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                const text = inputEl.value.trim();
+                if (!text) return;
+
+                appendBubble(text, "user");
+                inputEl.value = "";
+                inputEl.disabled = true;
+                sendBtn.disabled = true;
+                typingEl.classList.add("active");
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+
+                try {
+                    if (streamUrl && window.ReadableStream) {
+                        await streamResponse(text);
+                    } else {
+                        const res = await fetch(messageUrl, {
+                            method: "POST",
+                            credentials: "same-origin",
+                            headers: {
+                                "X-CSRFToken": getCsrfToken(),
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({ message: text })
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                            appendBubble(data.error || "Unable to get a response right now.", "error");
+                        } else {
+                            appendBubble(data.reply, "bot");
+                        }
+                    }
+                } catch (_err) {
+                    appendBubble("Network error while contacting Jobify AI Assistant. Please try again.", "error");
+                } finally {
+                    typingEl.classList.remove("active");
+                    inputEl.disabled = false;
+                    sendBtn.disabled = false;
+                    inputEl.focus();
+                }
+            });
+
+            if (sessionStorage.getItem(openStateKey) === "1") {
+                setOpen(true);
+            }
+        })();
+    </script>
+</div>
+{% endif %}

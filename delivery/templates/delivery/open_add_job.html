@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if job %}Update Job{% else %}Post New Job{% endif %} | Jobify</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 35px 15px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            margin: auto;
+            background: #ffffff;
+            padding: 35px;
+            border: 1px solid #e2e7ef;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(23, 43, 77, 0.07);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #e8ecf2;
+        }
+
+        .logo {
+            color: #245b96;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #172b4d;
+            margin: 0 0 10px;
+            font-size: 27px;
+        }
+
+        .heading p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            margin-bottom: 8px;
+            color: #344563;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d8dee9;
+            border-radius: 7px;
+            font-size: 14px;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+            color: #253858;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3976c5;
+            box-shadow: 0 0 0 3px rgba(57, 118, 197, 0.10);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #a0a8b5;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 125px;
+        }
+
+        .actions {
+            grid-column: span 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 22px;
+            border-top: 1px solid #e8ecf2;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: #245b96;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #172b4d;
+            text-decoration: underline;
+        }
+
+        button {
+            background: #245b96;
+            color: white;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #172b4d;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .full-width, .actions {
+                grid-column: span 1;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .back-link {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <div class="logo">JOBIFY</div>
+
+            <h2>
+                {% if job %}Update Job Details{% else %}Post a New Job{% endif %}
+            </h2>
+
+            <p>
+                {% if job %}
+                    Update the job information and keep candidates informed.
+                {% else %}
+                    Share a new opportunity and connect with potential candidates.
+                {% endif %}
+            </p>
+        </div>
+
+        <form method="POST"
+              action="{% if job %}{% url 'update_job' job.id %}{% else %}{% url 'open_add_job' %}{% endif %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" name="job_title"
+                       placeholder="e.g. Python Developer"
+                       value="{{ job.job_title|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" name="company_name"
+                       placeholder="e.g. Infosys, Wipro, TCS"
+                       value="{{ job.company_name|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Job Role</label>
+                <input type="text" name="job_role"
+                       placeholder="e.g. Backend Developer"
+                       value="{{ job.job_role|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Employment Type</label>
+                <select name="employment_type" required>
+                    <option value="">Select Type</option>
+                    <option value="Full-Time"
+                        {% if job.employment_type == "Full-Time" %}selected{% endif %}>
+                        Full-Time
+                    </option>
+                    <option value="Part-Time"
+                        {% if job.employment_type == "Part-Time" %}selected{% endif %}>
+                        Part-Time
+                    </option>
+                    <option value="Internship"
+                        {% if job.employment_type == "Internship" %}selected{% endif %}>
+                        Internship
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Experience Required</label>
+                <input type="text" name="experience_required"
+                       placeholder="e.g. 0-2 years, Fresher"
+                       value="{{ job.experience_required|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Required Skills</label>
+                <input type="text" name="required_skills"
+                       placeholder="Python, Django, SQL, etc."
+                       value="{{ job.required_skills|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Job Location</label>
+                <input type="text" name="job_location"
+                       placeholder="e.g. Bangalore, Remote"
+                       value="{{ job.job_location|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Salary / Package</label>
+                <input type="text" name="salary_package"
+                       placeholder="e.g. 4-6 LPA"
+                       value="{{ job.salary_package|default:'' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Openings</label>
+                <input type="number" name="number_of_openings"
+                       min="1"
+                       value="{{ job.number_of_openings|default:1 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Application Deadline</label>
+                <input type="date" name="application_deadline"
+                       value="{{ job.application_deadline|date:'Y-m-d' }}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Job Status</label>
+                <select name="job_status">
+                    <option value="Active"
+                        {% if job.job_status == "Active" %}selected{% endif %}>
+                        Active
+                    </option>
+                    <option value="Closed"
+                        {% if job.job_status == "Closed" %}selected{% endif %}>
+                        Closed
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Apply Link</label>
+                <input type="url" name="apply_link"
+                       placeholder="https://company.com/apply"
+                       value="{{ job.apply_link|default:'' }}" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Company Logo / Banner URL</label>
+                <input type="url" name="company_logo"
+                       placeholder="https://example.com/logo.png"
+                       value="{{ job.company_logo|default:'' }}">
+            </div>
+
+            <div class="form-group full-width">
+                <label>Job Description</label>
+                <textarea name="job_description"
+                          placeholder="Enter job responsibilities and qualifications..."
+                          required>{{ job.job_description|default:'' }}</textarea>
+            </div>
+
+            <div class="actions">
+
+                <a href="{% url 'admin_home' %}" class="back-link">
+                    ← Back to Admin Dashboard
+                </a>
+
+                <button type="submit">
+                    {% if job %}Update Job{% else %}Post Job Notification{% endif %}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+</html>

@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobify | Jobseeker Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f9;
+            color: #172b4d;
+            min-height: 100vh;
+            padding: 35px 5%;
+        }
+
+        /* Welcome Header */
+
+        .welcome-header {
+            max-width: 1450px;
+            margin: 0 auto 22px;
+            background: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            border: 1px solid #e1e6ee;
+        }
+
+        .welcome-text h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #172b4d;
+            margin-bottom: 7px;
+        }
+
+        .welcome-text p {
+            font-size: 13px;
+            color: #788397;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-buttons a {
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background: #172b4d;
+            transition: 0.3s;
+        }
+
+        .header-buttons a:hover {
+            background: #245b96;
+        }
+
+        .header-buttons .logout {
+            background: #dc3838;
+        }
+
+        .header-buttons .logout:hover {
+            background: #b92727;
+        }
+
+        /* Search Section */
+
+        .search-container {
+            max-width: 1450px;
+            margin: 0 auto 35px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            border: 1px solid #e1e6ee;
+        }
+
+        .search-container h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            color: #172b4d;
+            margin-bottom: 25px;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #43516a;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6dce6;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            background: white;
+            color: #263445;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #245b96;
+        }
+
+        .employment-group {
+            grid-column: 1 / -1;
+        }
+
+        .search-button {
+            grid-column: 1 / -1;
+        }
+
+        .search-button button {
+            background: #172b4d;
+            color: white;
+            border: none;
+            padding: 13px 27px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-button button:hover {
+            background: #245b96;
+        }
+
+        /* Latest Job Notifications */
+
+        .table-heading {
+            max-width: 1450px;
+            margin: 0 auto 18px;
+        }
+
+        .table-heading h2 {
+            font-family: Georgia, serif;
+            color: #172b4d;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .table-heading p {
+            color: #788397;
+            font-size: 13px;
+        }
+
+        .table-container {
+            max-width: 1450px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #edf2f8;
+        }
+
+        th {
+            color: #172b4d;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            border: 1px solid #dce3ec;
+        }
+
+        td {
+            padding: 15px 13px;
+            border: 1px solid #e1e6ee;
+            font-size: 13px;
+            line-height: 1.6;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f5f8fc;
+        }
+
+        .job-title {
+            color: #172b4d;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .company {
+            color: #245b96;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .logo-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid #e1e6ee;
+            padding: 3px;
+        }
+
+        .no-logo {
+            color: #98a2b3;
+            font-size: 12px;
+        }
+
+        .job-role {
+            font-weight: bold;
+            color: #344054;
+        }
+
+        .skills {
+            color: #788397;
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .status-active {
+            background: #e5f5eb;
+            color: #198754;
+        }
+
+        .status-closed {
+            background: #fde9e9;
+            color: #c03945;
+        }
+
+        .type {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            background: #e8edff;
+            color: #3446a5;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .operations {
+            white-space: nowrap;
+        }
+
+        .operations a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            margin: 3px 0;
+            text-align: center;
+        }
+
+        .view-btn {
+            background: #172b4d;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #245b96;
+        }
+
+        .save-btn {
+            background: #e9a019;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #cf850b;
+        }
+
+        .apply-btn {
+            background: #e5eaff;
+            color: #3446a5;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 45px 20px;
+            color: #788397;
+        }
+
+        .empty-message h3 {
+            color: #172b4d;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #788397;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 750px) {
+            body {
+                padding: 20px 4%;
+            }
+
+            .search-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .welcome-header {
+                align-items: flex-start;
+            }
+
+            .header-buttons {
+                width: 100%;
+            }
+
+            .header-buttons a {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .employment-group,
+            .search-button {
+                grid-column: auto;
+            }
+
+            .header-buttons {
+                flex-direction: column;
+            }
+
+            .header-buttons a {
+                width: 100%;
+            }
+
+            .welcome-header,
+            .search-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Welcome Header -->
+
+    <div class="welcome-header">
+
+        <div class="welcome-text">
+            <h2>Welcome, {{ username }}!</h2>
+            <p>Explore live job alerts and track your career opportunities</p>
+        </div>
+
+        <div class="header-buttons">
+            <a href="{% url 'arbeitnow_jobs' %}">ARBEITNOW LIVE JOBS</a>
+            <a href="{% url 'saved_jobs' username %}">SAVED JOBS</a>
+            <a href="{% url 'application_history' username=username %}">MY APPLICATIONS</a>
+            <a href="{% url 'signout' %}" class="logout">LOG OUT</a>
+        </div>
+
+    </div>
+
+
+    <!-- Search and Filter Section -->
+
+    <div class="search-container">
+
+        <h3>Search &amp; Filter Job Notifications</h3>
+
+        <form class="search-form" method="GET" action="{% url 'jobseeker_home' username %}">
+
+            <div class="form-group">
+                <label>Search Title / Company:</label>
+                <input type="text" name="search"
+                       placeholder="e.g. Python, Infosys, Frontend..."
+                       value="{{ request.GET.search }}">
+            </div>
+
+            <div class="form-group">
+                <label>Location:</label>
+                <input type="text" name="location"
+                       placeholder="e.g. Bangalore, Remote, Pune..."
+                       value="{{ request.GET.location }}">
+            </div>
+
+            <div class="form-group">
+                <label>Required Skills:</label>
+                <input type="text" name="skills"
+                       placeholder="e.g. Django, SQL, React..."
+                       value="{{ request.GET.skills }}">
+            </div>
+
+            <div class="form-group">
+                <label>Experience:</label>
+                <input type="text" name="experience"
+                       placeholder="e.g. 0-2 years, 3+ years..."
+                       value="{{ request.GET.experience }}">
+            </div>
+
+            <div class="form-group employment-group">
+                <label>Employment Type:</label>
+                <select name="employment_type">
+                    <option value="">All Employment Types</option>
+                    <option value="Full-Time" {% if request.GET.employment_type == "Full-Time" %}selected{% endif %}>Full-Time</option>
+                    <option value="Part-Time" {% if request.GET.employment_type == "Part-Time" %}selected{% endif %}>Part-Time</option>
+                    <option value="Internship" {% if request.GET.employment_type == "Internship" %}selected{% endif %}>Internship</option>
+                </select>
+            </div>
+
+            <div class="search-button">
+                <button type="submit">Search Jobs</button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Latest Job Notifications Heading -->
+
+    <div class="table-heading">
+        <h2>Latest Job Notifications</h2>
+        <p>Explore the latest opportunities and find your next career move.</p>
+    </div>
+
+
+    <!-- Latest Job Notifications Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Job Title & Company</th>
+                    <th>Logo</th>
+                    <th>Role & Skills</th>
+                    <th>Location & Type</th>
+                    <th>Experience & Salary</th>
+                    <th>Deadline & Status</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for job in jobList %}
+
+                <tr>
+
+                    <td>
+                        <span class="job-title">
+                            {{ job.job_title }}
+                        </span>
+                        <br>
+                        <span class="company">
+                            {{ job.company_name }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if job.company_logo %}
+                            <img src="{{ job.company_logo }}"
+                                 class="logo-thumb"
+                                 alt="{{ job.company_name }} logo">
+                        {% else %}
+                            <span class="no-logo">No Logo</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <span class="job-role">
+                            {{ job.job_role }}
+                        </span>
+                        <br>
+                        <span class="skills">
+                            Skills: {{ job.required_skills|truncatechars:45 }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ job.job_location }}
+                        <br>
+                        <span class="type">
+                            {{ job.employment_type|default:"Not specified" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ job.experience_required }}
+                        <br>
+                        <strong>{{ job.salary_package }}</strong>
+                    </td>
+
+                    <td>
+                        <small>
+                            {{ job.application_deadline|default:"Ongoing" }}
+                        </small>
+                        <br>
+
+                        {% if job.job_status == "Active" %}
+                            <span class="status status-active">
+                                Active
+                            </span>
+                        {% else %}
+                            <span class="status status-closed">
+                                Closed
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="operations">
+
+                        <a href="{% url 'job_details' job.id username %}"
+                           class="view-btn">
+                            View Details
+                        </a>
+
+                        <br>
+
+                        <a href="{% url 'save_job' job.id username %}" class="save-btn">
+                        Save Job
+                        </a>
+
+                        <br>
+
+                        <a href="{% url 'apply_job' job.id username %}" class="apply-btn">
+                        Apply Now
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        <h3>No Job Notifications Found</h3>
+                        <p>There are currently no job opportunities available.</p>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+        <p>Jobify | Recruitment Management Platform</p>
+        <p>Copyright &copy; 2026 Jobify. All Rights Reserved.</p>
+    </footer>
+
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+</html>

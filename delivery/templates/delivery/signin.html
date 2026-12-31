@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Jobify</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e9f0;
+        }
+
+        .logo {
+            text-align: center;
+            color: #183153;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #3976c5;
+        }
+
+        .heading {
+            text-align: center;
+            color: #26374a;
+            font-size: 23px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b8794;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 22px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #3976c5;
+            box-shadow: 0 0 0 3px rgba(57, 118, 197, 0.10);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .signin-btn {
+            background: #183153;
+            color: white;
+        }
+
+        .signin-btn:hover {
+            background: #244b79;
+        }
+
+        .cancel-btn {
+            background: #eef1f5;
+            color: #344054;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e5eb;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7b8794;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .footer a {
+            color: #2867ad;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #edf0f4;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            Job<span>ify</span>
+        </div>
+
+        <h2 class="heading">Welcome Back</h2>
+
+        <p class="subtitle">
+            Sign in to your account to continue.
+        </p>
+
+        <form action="{% url 'signin' %}" method="post">
+
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="signin-btn">
+                Sign In
+            </button>
+
+            <button type="reset" class="cancel-btn">
+                Clear
+            </button>
+
+        </form>
+
+        <hr class="divider">
+
+        <div class="footer">
+            Don't have an account?
+            <a href="{% url 'open_signup' %}">Create Account</a>
+        </div>
+
+        <div class="footer">
+            © 2026 Jobify. All rights reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>

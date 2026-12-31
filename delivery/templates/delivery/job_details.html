@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details | Jobify</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #344054;
+        }
+
+        /* Header */
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 25px 7%;
+        }
+
+        .header h2 {
+            font-size: 27px;
+        }
+
+        .header span {
+            color: #65a6e8;
+        }
+
+        .header p {
+            margin-top: 8px;
+            color: #c5d1e0;
+            font-size: 14px;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        /* Job Header Card */
+
+        .job-header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .company-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            border: 1px solid #e1e6ed;
+            border-radius: 8px;
+            padding: 7px;
+        }
+
+        .job-header h1 {
+            color: #172b4d;
+            font-size: 26px;
+            margin-bottom: 9px;
+        }
+
+        .company-name {
+            color: #667085;
+            font-size: 15px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #e5f5eb;
+            color: #198754;
+        }
+
+        .closed {
+            background: #fde9e9;
+            color: #c03945;
+        }
+
+        /* Information Card */
+
+        .details-card {
+            background: white;
+            margin-top: 25px;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e1e6ed;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .details-card h2 {
+            color: #172b4d;
+            font-size: 20px;
+            margin-bottom: 23px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .detail-item {
+            padding: 5px 0;
+        }
+
+        .detail-item p {
+            color: #8993a2;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item h3 {
+            color: #344054;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            line-height: 1.8;
+            color: #475467;
+            font-size: 14px;
+        }
+
+        /* Buttons */
+
+        .button-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-apply {
+            background: #245b96;
+            color: white;
+        }
+
+        .btn-apply:hover {
+            background: #172b4d;
+        }
+
+        .btn-back {
+            background: white;
+            color: #344054;
+            border: 1px solid #d5dce5;
+        }
+
+        .btn-back:hover {
+            background: #edf2f8;
+        }
+
+        .closed-message {
+            color: #c03945;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+            border-top: 1px solid #e1e6ed;
+            color: #7a8493;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .job-header {
+                padding: 20px;
+                align-items: flex-start;
+            }
+
+            .job-header h1 {
+                font-size: 20px;
+            }
+
+            .company-logo {
+                width: 65px;
+                height: 65px;
+            }
+
+            .details-card {
+                padding: 22px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .button-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+        <h2>Job<span>ify</span></h2>
+        <p>Find your opportunity. Build your future.</p>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Job Header -->
+
+        <section class="job-header">
+
+            {% if job.company_logo %}
+                <img src="{{ job.company_logo }}"
+                     class="company-logo"
+                     alt="Company Logo">
+            {% endif %}
+
+            <div>
+                <h1>{{ job.job_title }}</h1>
+
+                <p class="company-name">
+                    {{ job.company_name }}
+                </p>
+
+                {% if job.job_status == "Active" %}
+                    <span class="status active">Active</span>
+                {% else %}
+                    <span class="status closed">Closed</span>
+                {% endif %}
+            </div>
+
+        </section>
+
+
+        <!-- Job Description -->
+
+        <section class="details-card">
+
+            <h2>About This Job</h2>
+
+            <p class="description">
+                {{ job.job_description|linebreaksbr }}
+            </p>
+
+        </section>
+
+
+        <!-- Job Information -->
+
+        <section class="details-card">
+
+            <h2>Job Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <p>Job Role</p>
+                    <h3>{{ job.job_role }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Employment Type</p>
+                    <h3>{{ job.employment_type|default:"Not specified" }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Required Skills</p>
+                    <h3>{{ job.required_skills }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Experience Required</p>
+                    <h3>{{ job.experience_required }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Job Location</p>
+                    <h3>{{ job.job_location }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Salary Package</p>
+                    <h3>{{ job.salary_package }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Number of Openings</p>
+                    <h3>{{ job.number_of_openings }}</h3>
+                </div>
+
+                <div class="detail-item">
+                    <p>Application Deadline</p>
+                    <h3>{{ job.application_deadline|default:"Not specified" }}</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Buttons -->
+
+        <div class="button-section">
+
+            <a href="javascript:history.back()" class="btn btn-back">
+                Back to Jobs
+            </a>
+
+            {% if job.job_status == "Active" %}
+
+                {% if job.apply_link %}
+                    <a href="{{ job.apply_link }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-apply">
+                        Apply Now →
+                    </a>
+                {% endif %}
+
+            {% else %}
+
+                <span class="closed-message">
+                    Applications are currently closed.
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+        <p>Jobify | Recruitment Management Platform</p>
+        <p>Copyright &copy; 2026 Jobify. All Rights Reserved.</p>
+    </footer>
+
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+</html>

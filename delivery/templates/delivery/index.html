@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome to Jobify</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #253858;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+
+        .header {
+            background: #172b4d;
+            color: white;
+            text-align: center;
+            padding: 65px 20px 75px;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #b9d5f5;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 43px;
+            margin: 0 0 15px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #d5dfed;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 9px 20px;
+            border: 1px solid #789bc4;
+            border-radius: 5px;
+            color: #ffffff;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Main Section */
+
+        .main-section {
+            width: 100%;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 470px;
+            margin: -35px auto 40px;
+            padding: 38px;
+            border: 1px solid #e2e7ef;
+            border-radius: 12px;
+            box-shadow: 0 6px 22px rgba(23, 43, 77, 0.09);
+            text-align: center;
+            position: relative;
+        }
+
+        .container h2 {
+            color: #172b4d;
+            font-size: 24px;
+            margin: 0 0 15px;
+        }
+
+        .container p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            color: #344563;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 22px 0 12px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: #245b96;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 12px auto;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #172b4d;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #245b96;
+            border: 1px solid #245b96;
+        }
+
+        .btn-secondary:hover {
+            background: #edf3fa;
+            color: #172b4d;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e7ef;
+            color: #718096;
+            text-align: center;
+            font-size: 13px;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        .footer p {
+            margin: 0 0 5px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 500px) {
+
+            .header {
+                padding: 50px 15px 65px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .tagline {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 27px 22px;
+            }
+
+            .container h2 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="logo">JOBIFY</div>
+
+        <h1>Welcome to Jobify</h1>
+
+        <p class="tagline">
+            Where you meet your first job.
+        </p>
+
+        <span class="highlight">
+            DISCOVER. APPLY. ACHIEVE.
+        </span>
+
+    </div>
+
+
+    <!-- Main Section -->
+
+    <div class="main-section">
+
+        <div class="container">
+
+            <h2>Start Your Career Journey</h2>
+
+            <p>
+                Discover exciting career opportunities, connect with
+                companies and take your first step towards professional success.
+            </p>
+
+            <div class="section-title">
+                New to Jobify?
+            </div>
+
+            <a href="{% url 'open_signup' %}" class="btn">
+                Create an Account →
+            </a>
+
+            <div class="section-title">
+                Already Have an Account?
+            </div>
+
+            <a href="{% url 'open_signin' %}" class="btn btn-secondary">
+                Sign In →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        <p>Building opportunities for your future.</p>
+
+        © 2026 Jobify. All Rights Reserved.
+
+    </div>
+
+</body>
+</html>

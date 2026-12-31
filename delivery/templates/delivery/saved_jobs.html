@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Jobs | Jobify</title>
+    <link rel="stylesheet" href="{% static 'delivery/site-theme.css' %}">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-bar {
+            background: #142d4e;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+        .nav-bar h3 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .nav-bar small {
+            color: #cbd5e1;
+            display: block;
+            margin-top: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-nav {
+            text-decoration: none;
+            color: white;
+            background: #24466d;
+            border: 1px solid #527092;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: #16a085;
+            border-color: #16a085;
+        }
+
+        .logout {
+            background: #dc4444;
+            border-color: #dc4444;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading h2 {
+            color: #142d4e;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .job-count {
+            color: #0d9488;
+            font-weight: bold;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead {
+            background: #142d4e;
+            color: white;
+        }
+
+        th {
+            padding: 15px 12px;
+            font-size: 13px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e5eaf0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f0fdfa;
+        }
+
+        .company-name {
+            color: #0d9488;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logo-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 7px;
+            border: 1px solid #e2e8f0;
+            padding: 3px;
+            background: white;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .badge-fulltime {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge-internship {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .badge-parttime {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-closed {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #24466d;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 3px 0;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #142d4e;
+        }
+
+        .btn-success {
+            background: #0d9488;
+        }
+
+        .btn-success:hover {
+            background: #08786f;
+        }
+
+        .btn-danger {
+            background: #dc4444;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .operations {
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty-state h3 {
+            color: #142d4e;
+            margin-bottom: 10px;
+        }
+
+        .empty-state a {
+            color: #0d9488;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .empty-state a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-action {
+            margin-top: 22px;
+            text-align: right;
+        }
+
+        .bottom-action .btn {
+            padding: 13px 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                padding: 18px;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .btn-nav {
+                flex: 1;
+                text-align: center;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 12px;
+            }
+
+            .table-card {
+                padding: 12px;
+            }
+
+            .page-heading h2 {
+                font-size: 21px;
+            }
+
+            .bottom-action {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav-bar">
+        <div>
+            <h3>Jobify | Saved Jobs</h3>
+            <small>Candidate: {{ username }}</small>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'jobseeker_home' username %}" class="btn-nav">BACK TO JOB LISTINGS</a>
+            <a href="{% url 'arbeitnow_jobs' %}" class="btn-nav">ARBEITNOW LIVE JOBS</a>
+            <a href="{% url 'application_history' username %}" class="btn-nav">MY APPLICATIONS</a>
+            <a href="{% url 'signout' %}" class="btn-nav logout">LOG OUT</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>My Bookmarked Jobs</h2>
+            <p>
+                Manage your saved job opportunities and apply whenever you're ready.
+            </p>
+            <span class="job-count">
+                {{ saved_entries|length }} Saved Job(s)
+            </span>
+        </div>
+
+        <div class="table-card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title & Company</th>
+                        <th>Logo</th>
+                        <th>Role & Location</th>
+                        <th>Employment Type</th>
+                        <th>Salary Package</th>
+                        <th>Status</th>
+                        <th>Operations</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for entry in saved_entries %}
+                    <tr>
+                        <td>
+                            <strong>{{ entry.job.job_title }}</strong><br>
+                            <span class="company-name">
+                                {{ entry.job.company_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if entry.job.company_logo %}
+                                <img src="{{ entry.job.company_logo }}"
+                                     class="logo-thumb"
+                                     alt="Company logo">
+                            {% else %}
+                                <span>No Logo</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <strong>{{ entry.job.job_role }}</strong><br>
+                            <small>{{ entry.job.job_location }}</small>
+                        </td>
+
+                        <td>
+                            <span class="badge
+                                {% if entry.job.employment_type == 'Full-Time' %}
+                                    badge-fulltime
+                                {% elif entry.job.employment_type == 'Internship' %}
+                                    badge-internship
+                                {% else %}
+                                    badge-parttime
+                                {% endif %}">
+                                {{ entry.job.employment_type }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>{{ entry.job.salary_package }}</strong>
+                        </td>
+
+                        <td>
+                            <span class="badge
+                                {% if entry.job.job_status == 'Active' %}
+                                    badge-active
+                                {% else %}
+                                    badge-closed
+                                {% endif %}">
+                                {{ entry.job.job_status }}
+                            </span>
+                        </td>
+
+                        <td class="operations">
+                            <a href="{% url 'job_details' entry.job.id username %}" class="btn">
+                                View Details
+                            </a>
+                            <br>
+
+                            <a href="{% url 'apply_job' entry.job.id username %}" class="btn btn-success">
+                                Apply Now
+                            </a>
+                            <br>
+
+                            <a href="{%url 'remove_saved_job' entry.id username %}" class="btn btn-danger">
+                                Remove 
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <h3>No Saved Jobs Yet!</h3>
+                                <p>
+                                    You haven't bookmarked any jobs.
+                                    Start exploring opportunities today.
+                                </p>
+                                <a href="{% url 'jobseeker_home' username %}">Browse Available Jobs</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        {% if saved_entries %}
+        <div class="bottom-action">
+            <form action="" method="get"
+                  style="display: inline-block; box-shadow: none;
+                  border: none; background: transparent; padding: 0;">
+
+                <button type="submit" class="btn btn-success">
+                    Review & Apply to All Saved Jobs
+                    ({{ saved_entries|length }})
+                </button>
+
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+</html>

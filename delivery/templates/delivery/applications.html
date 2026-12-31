@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application History | Jobify</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fa;
+            color: #243b53;
+            min-height: 100vh;
+        }
+
+        /* NAVIGATION BAR */
+
+        .navbar {
+            width: 92%;
+            margin: 30px auto;
+            padding: 18px 25px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(16, 42, 67, 0.08);
+        }
+
+        .navbar h3 {
+            color: #102a43;
+            font-size: 21px;
+        }
+
+        .navbar p {
+            color: #829ab1;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background: #163a63;
+            transition: 0.3s;
+        }
+
+        .nav-buttons a:hover {
+            background: #285b91;
+        }
+
+        .nav-buttons .logout {
+            background: #c0394b;
+        }
+
+        .nav-buttons .logout:hover {
+            background: #a52838;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .container h1 {
+            color: #102a43;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* TABLE CONTAINER */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(16, 42, 67, 0.07);
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #163a63;
+            color: white;
+            font-size: 13px;
+            padding: 17px 15px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 20px 15px;
+            font-size: 13px;
+            border-bottom: 1px solid #dce5ef;
+            color: #486581;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f1f5fa;
+        }
+
+        td strong {
+            color: #102a43;
+            line-height: 2;
+        }
+
+        /* COMPANY LOGO */
+
+        .company-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        /* EMPLOYMENT TYPE */
+
+        .employment {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: #e1eaf8;
+            color: #24558a;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #e1eaf8;
+            color: #24558a;
+            white-space: nowrap;
+        }
+
+        .status.pending {
+            background: #fff2d6;
+            color: #9a6700;
+        }
+
+        .status.shortlisted {
+            background: #d9f3e5;
+            color: #187448;
+        }
+
+        .status.rejected {
+            background: #fce2e2;
+            color: #b42332;
+        }
+
+        /* OPERATIONS BUTTON */
+
+        .operation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #163a63;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover {
+            background: #285b91;
+        }
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            background: #163a63;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #285b91;
+        }
+
+        /* EMPTY APPLICATIONS */
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #829ab1;
+            font-size: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                width: 94%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-buttons {
+                flex-wrap: wrap;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .container h1 {
+                font-size: 22px;
+            }
+
+            .table-container {
+                padding: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <div class="navbar">
+
+        <div>
+            <h3>Application History</h3>
+            <p>Candidate: {{ username }}</p>
+        </div>
+
+        <div class="nav-buttons">
+
+            <a href="{% url 'jobseeker_home' username %}">
+                JOB LISTINGS
+            </a>
+
+            <a href="{% url 'arbeitnow_jobs' %}">
+                ARBEITNOW LIVE JOBS
+            </a>
+
+            <a href="{% url 'saved_jobs' username %}">
+                SAVED JOBS
+            </a>
+
+            <a href="{% url 'signout' %}" class="logout">
+                LOG OUT
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <h1>
+            Your Submitted Job Applications ({{ applications|length }})
+        </h1>
+
+
+        <!-- APPLICATION TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Job Title & Company</th>
+
+                        <th>Logo</th>
+
+                        <th>Role & Location</th>
+
+                        <th>Employment Type</th>
+
+                        <th>Salary Package</th>
+
+                        <th>Status</th>
+
+                        <th>Operations</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                    <tr>
+
+                        <!-- JOB TITLE & COMPANY -->
+
+                        <td>
+
+                            <strong>
+                                {{ application.job.job_title }}
+                            </strong>
+
+                            <br>
+
+                            {{ application.job.company_name }}
+
+                        </td>
+
+
+                        <!-- COMPANY LOGO -->
+
+                        <td>
+
+                            {% if application.job.company_logo %}
+
+                                <img
+                                    src="{{ application.job.company_logo }}"
+                                    class="company-logo"
+                                    alt="Company Logo"
+                                >
+
+                            {% else %}
+
+                                No Logo
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ROLE & LOCATION -->
+
+                        <td>
+
+                            <strong>
+                                {{ application.job.job_role }}
+                            </strong>
+
+                            <br>
+
+                            {{ application.job.job_location }}
+
+                        </td>
+
+
+                        <!-- EMPLOYMENT TYPE -->
+
+                        <td>
+
+                            <span class="employment">
+
+                                {{ application.job.employment_type|default:"Not specified" }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- SALARY PACKAGE -->
+
+                        <td>
+
+                            {{ application.job.salary_package|default:"Not specified" }}
+
+                        </td>
+
+
+                        <!-- APPLICATION STATUS -->
+
+                        <td>
+
+                                
+                            {% if application.status == 'Pending' %}
+                              <span class="status pending">Pending</span>
+                            {% elif application.status == 'Shortlisted' %}
+                              <span class="status shortlisted">Shortlisted</span>
+                            {% elif application.status == 'Rejected' %}
+                              <span class="status rejected">Rejected</span>
+                            {% endif %}
+                     
+
+                        </td>
+
+
+                        <!-- OPERATIONS -->
+
+                        <td>
+
+                            <div class="operation-buttons">
+
+                                <a
+                                    href="{% url 'job_details' application.job.id username %}"
+                                    class="view-btn"
+                                >
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty">
+
+                            You haven't applied for any jobs yet.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <a href="{% url 'jobseeker_home' username %}" class="back-btn">
+
+            Back to Job Listings
+
+        </a>
+
+    </div>
+
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+
+</html>

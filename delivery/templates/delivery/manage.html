@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details | Jobify</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #253858;
+            padding: 35px 15px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffff;
+            border: 1px solid #e2e7ef;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(23, 43, 77, 0.07);
+            overflow: hidden;
+        }
+
+        /* Header */
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 30px 35px;
+        }
+
+        .logo {
+            color: #b9d5f5;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .header h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #d5dfed;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Content */
+
+        .content {
+            padding: 35px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #172b4d;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e7ef;
+        }
+
+        /* Company */
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .company-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border: 1px solid #e2e7ef;
+            border-radius: 8px;
+            padding: 8px;
+            background: white;
+        }
+
+        .no-logo {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f5f9;
+            border: 1px solid #e2e7ef;
+            border-radius: 8px;
+            color: #718096;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .company-name {
+            color: #172b4d;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            color: #3976c5;
+            font-size: 15px;
+        }
+
+        /* Details Grid */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-card {
+            background: #f8fafd;
+            border: 1px solid #e5eaf1;
+            border-radius: 7px;
+            padding: 16px;
+        }
+
+        .detail-card label {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-card p {
+            color: #253858;
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        /* Status */
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e8f5ed;
+            color: #247443;
+        }
+
+        /* Description */
+
+        .description-box {
+            background: #f8fafd;
+            border: 1px solid #e5eaf1;
+            border-radius: 7px;
+            padding: 20px;
+            color: #526179;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        /* Apply Link */
+
+        .apply-link {
+            color: #245b96;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .apply-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e7ef;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #245b96;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #172b4d;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #245b96;
+            border: 1px solid #245b96;
+        }
+
+        .btn-secondary:hover {
+            background: #edf3fa;
+        }
+
+        .btn-dark {
+            background: #172b4d;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: #29466f;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                padding: 24px;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .header h2 {
+                font-size: 22px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="logo">JOBIFY</div>
+
+        <h2>Job Details</h2>
+
+        <p>
+            Complete information about the selected job notification.
+        </p>
+
+    </div>
+
+
+    <div class="content">
+
+        <!-- Company Information -->
+
+        <div class="section">
+
+            <h3 class="section-title">Company Information</h3>
+
+            <div class="company-info">
+
+                {% if job.company_logo %}
+
+                    <img src="{{ job.company_logo }}"
+                         alt="Company Logo"
+                         class="company-logo">
+
+                {% else %}
+
+                    <div class="no-logo">
+                        No Company Logo
+                    </div>
+
+                {% endif %}
+
+                <div>
+                    <div class="company-name">
+                        {{ job.company_name }}
+                    </div>
+
+                    <div class="job-title">
+                        {{ job.job_title }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <label>Job Title</label>
+                    <p>{{ job.job_title }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Job Role</label>
+                    <p>{{ job.job_role }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Job Information -->
+
+        <div class="section">
+
+            <h3 class="section-title">Job Information</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-card">
+                    <label>Employment Type</label>
+                    <p>{{ job.employment_type|default:"Not specified" }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Job Location</label>
+                    <p>{{ job.job_location }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Experience Required</label>
+                    <p>{{ job.experience_required }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Salary Package</label>
+                    <p>{{ job.salary_package }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Number of Openings</label>
+                    <p>{{ job.number_of_openings }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Application Deadline</label>
+                    <p>{{ job.application_deadline|default:"Ongoing" }}</p>
+                </div>
+
+                <div class="detail-card">
+                    <label>Job Status</label>
+                    <p>
+                        <span class="status">
+                            {{ job.job_status }}
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Required Skills -->
+
+        <div class="section">
+
+            <h3 class="section-title">Required Skills</h3>
+
+            <div class="description-box">
+                {{ job.required_skills }}
+            </div>
+
+        </div>
+
+
+        <!-- Job Description -->
+
+        <div class="section">
+
+            <h3 class="section-title">Job Description</h3>
+
+            <div class="description-box">
+                {{ job.job_description }}
+            </div>
+
+        </div>
+
+
+        <!-- Application Details -->
+
+        <div class="section">
+
+            <h3 class="section-title">Application Details</h3>
+
+            <div class="detail-card">
+
+                <label>Apply Link</label>
+
+                <a href="{{ job.apply_link }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="apply-link">
+
+                    {{ job.apply_link }}
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Manage Job -->
+
+        <div class="actions">
+
+            <a href="{% url 'open_update_job' job.id %}"
+               class="btn btn-primary">
+                Update Job
+            </a>
+
+            <a href="{% url 'admin_home' %}"
+               class="btn btn-dark">
+                Admin Dashboard
+            </a>
+
+            <a href="{% url 'manage' %}"
+               class="btn btn-secondary">
+                Back to Manage Jobs
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbeitnow Live Jobs | Jobify</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f3f5f9;
+            color: #172b4d;
+            min-height: 100vh;
+            padding: 30px 5%;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 0 auto;
+        }
+
+        .header-bar {
+            background: #172b4d;
+            color: white;
+            padding: 24px 28px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 18px rgba(23, 43, 77, 0.12);
+        }
+
+        .header-bar h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .header-bar p {
+            color: #c5d1e0;
+            font-size: 13px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            background: #245b96;
+            transition: 0.2s;
+        }
+
+        .nav-buttons a:hover {
+            background: #3976c5;
+        }
+
+        .nav-buttons a.logout {
+            background: #c03945;
+        }
+
+        .nav-buttons a.logout:hover {
+            background: #a52e39;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border: 1px solid transparent;
+        }
+
+        .alert-success {
+            background: #e5f5eb;
+            color: #156c43;
+            border-color: #b7e4c7;
+        }
+
+        .alert-info {
+            background: #eaf2fb;
+            color: #245b96;
+            border-color: #bdd6f2;
+        }
+
+        .alert-error {
+            background: #fde9e9;
+            color: #b42332;
+            border-color: #f5c2c7;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #172b4d;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #43516a;
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            padding: 11px 12px;
+            border: 1px solid #d6dce6;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #344054;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #245b96;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #172b4d;
+        }
+
+        .btn-success {
+            background: #198754;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #146c43;
+        }
+
+        .btn-warning {
+            background: #e9a019;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #cf850b;
+        }
+
+        .btn-secondary {
+            background: #edf2f8;
+            color: #172b4d;
+        }
+
+        .btn-secondary:hover {
+            background: #dce5ef;
+        }
+
+        .sync-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .sync-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sync-form select {
+            padding: 9px 12px;
+            border: 1px solid #d6dce6;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #e1e6ee;
+            border-radius: 10px;
+            padding: 18px;
+            overflow-x: auto;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #edf2f8;
+        }
+
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #172b4d;
+            border-bottom: 1px solid #dce3ec;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eef2f6;
+            font-size: 13px;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        tbody tr:hover {
+            background: #f8fafd;
+        }
+
+        .job-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        .company {
+            color: #245b96;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+            margin-right: 4px;
+        }
+
+        .badge-remote {
+            background: #e5f5eb;
+            color: #198754;
+        }
+
+        .badge-type {
+            background: #e8edff;
+            color: #3446a5;
+        }
+
+        .badge-imported {
+            background: #eaf2fb;
+            color: #245b96;
+        }
+
+        .badge-visa {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .skills {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .ops {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 150px;
+        }
+
+        .ops form {
+            margin: 0;
+        }
+
+        .ops .btn {
+            width: 100%;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 850px) {
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-bar">
+            <div>
+                <h1>Arbeitnow Live Job Feed</h1>
+                <p>
+                    Real-time opportunities powered by the public Arbeitnow Job Board API
+                    {% if username %}| Signed in as <strong>{{ username }}</strong>{% endif %}
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                {% if is_admin %}
+                    <a href="{% url 'admin_home' %}">ADMIN DASHBOARD</a>
+                    <a href="{% url 'show_job' %}">MANAGE JOBS</a>
+                {% elif username %}
+                    <a href="{% url 'jobseeker_home' username %}">JOBSEEKER DASHBOARD</a>
+                    <a href="{% url 'saved_jobs' username %}">SAVED JOBS</a>
+                    <a href="{% url 'application_history' username %}">MY APPLICATIONS</a>
+                {% endif %}
+
+                {% if username %}
+                    <a href="{% url 'signout' %}" class="logout">LOG OUT</a>
+                {% else %}
+                    <a href="{% url 'open_signin' %}">SIGN IN</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if api_error %}
+            <div class="alert alert-error">
+                <strong>API Error:</strong> {{ api_error }}
+            </div>
+        {% endif %}
+
+        <div class="card">
+            <h3>Search &amp; Filter Arbeitnow Jobs (Page {{ current_page }})</h3>
+            <form method="GET" action="{% url 'arbeitnow_jobs' %}" class="filter-form">
+                <input type="hidden" name="page" value="{{ current_page }}">
+                <div class="form-group">
+                    <label for="search">Keyword / Title / Company / Skill</label>
+                    <input type="text" id="search" name="search" value="{{ search }}"
+                           placeholder="e.g. Python, Django, Berlin, Backend...">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" value="{{ location }}"
+                           placeholder="e.g. Berlin, Munich, Remote...">
+                </div>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" name="remote_only" value="1" {% if remote_only %}checked{% endif %}>
+                    Remote Only
+                </label>
+
+                <div style="display: flex; gap: 8px;">
+                    <button type="submit" class="btn btn-primary">Filter Feed</button>
+                    <a href="{% url 'arbeitnow_jobs' %}" class="btn btn-secondary">Reset</a>
+                </div>
+            </form>
+        </div>
+
+        {% if is_admin %}
+        <div class="card sync-bar">
+            <div>
+                <h3>Import Jobs into Jobify Database</h3>
+                <p style="font-size: 13px; color: #64748b;">
+                    Save matching listings from Page {{ current_page }} into local JobNotification records (duplicates are automatically skipped).
+                </p>
+            </div>
+            <form method="POST" action="{% url 'sync_arbeitnow_jobs' %}" class="sync-form">
+                {% csrf_token %}
+                <input type="hidden" name="page" value="{{ current_page }}">
+                <input type="hidden" name="search" value="{{ search }}">
+                <input type="hidden" name="location" value="{{ location }}">
+                <input type="hidden" name="remote_only" value="{% if remote_only %}1{% endif %}">
+                <label for="limit" style="font-size: 13px; font-weight: bold;">Batch size:</label>
+                <select id="limit" name="limit">
+                    <option value="10">10 jobs</option>
+                    <option value="25" selected>25 jobs</option>
+                    <option value="50">50 jobs</option>
+                    <option value="100">100 jobs</option>
+                </select>
+                <button type="submit" class="btn btn-success">Import Matching Jobs</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title &amp; Company</th>
+                        <th>Role &amp; Tags</th>
+                        <th>Location &amp; Type</th>
+                        <th>Posted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>
+                            <div class="job-title">{{ job.title }}</div>
+                            <div class="company">{{ job.company_name }}</div>
+                            {% if job.imported_job_id %}
+                                <span class="badge badge-imported">Saved in Jobify</span>
+                            {% endif %}
+                            {% if job.visa_sponsorship %}
+                                <span class="badge badge-visa">Visa Sponsorship</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong>{{ job.job_role }}</strong><br>
+                            <span class="skills">{{ job.required_skills|truncatechars:65 }}</span>
+                        </td>
+                        <td>
+                            {{ job.location }}<br>
+                            <span class="badge badge-type">{{ job.employment_type }}</span>
+                            {% if job.remote %}
+                                <span class="badge badge-remote">Remote</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ job.created_at|default:"Recent" }}
+                        </td>
+                        <td>
+                            <div class="ops">
+                                {% if job.url %}
+                                    <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                        External Link &rarr;
+                                    </a>
+                                {% endif %}
+
+                                {% if username %}
+                                    <form method="POST" action="{% url 'arbeitnow_job_action' job.slug 'details' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="page" value="{{ current_page }}">
+                                        <button type="submit" class="btn btn-primary">View Details</button>
+                                    </form>
+
+                                    {% if not is_admin %}
+                                        <form method="POST" action="{% url 'arbeitnow_job_action' job.slug 'save' %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="page" value="{{ current_page }}">
+                                            <button type="submit" class="btn btn-warning">Save Job</button>
+                                        </form>
+                                        <form method="POST" action="{% url 'arbeitnow_job_action' job.slug 'apply' %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="page" value="{{ current_page }}">
+                                            <button type="submit" class="btn btn-success">Apply &amp; Track</button>
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+
+                                {% if is_admin and not job.imported_job_id %}
+                                    <form method="POST" action="{% url 'arbeitnow_job_action' job.slug 'import' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="page" value="{{ current_page }}">
+                                        <button type="submit" class="btn btn-success">Import Job</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            {% if api_error %}
+                                Unable to load jobs from Arbeitnow right now.
+                            {% else %}
+                                No Arbeitnow jobs matched your filter on page {{ current_page }}.
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <div>
+                    {% if has_prev %}
+                        <a href="{% url 'arbeitnow_jobs' %}?page={{ prev_page }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if location %}&location={{ location|urlencode }}{% endif %}{% if remote_only %}&remote_only=1{% endif %}"
+                           class="btn btn-secondary">
+                            &larr; Previous Page
+                        </a>
+                    {% endif %}
+                </div>
+                <span style="font-size: 13px; color: #64748b;">
+                    Showing {{ jobs|length }} job(s) &bull; Page {{ current_page }}
+                </span>
+                <div>
+                    {% if has_next %}
+                        <a href="{% url 'arbeitnow_jobs' %}?page={{ next_page }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if location %}&location={{ location|urlencode }}{% endif %}{% if remote_only %}&remote_only=1{% endif %}"
+                           class="btn btn-primary">
+                            Next Page &rarr;
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% include 'delivery/_chatbot_widget.html' %}
+
+</body>
+</html>
