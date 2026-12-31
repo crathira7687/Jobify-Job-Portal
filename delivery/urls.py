@@ -5,6 +5,11 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path(
+        'googledc87081f309c16cf.html',
+        views.google_site_verification,
+        name='google_site_verification',
+    ),
     path('admin_home/', views.admin_home, name='admin_home'),
     path('jobseeker_home/<str:username>/', views.jobseeker_home, name='jobseeker_home'),
     # Signup

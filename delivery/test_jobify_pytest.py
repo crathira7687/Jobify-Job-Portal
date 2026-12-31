@@ -62,6 +62,12 @@ def test_public_pages_render_ok(client, url_name):
     assert response.status_code == 200
 
 
+def test_google_site_verification_file(client):
+    response = client.get("/googledc87081f309c16cf.html")
+    assert response.status_code == 200
+    assert response.content.decode("utf-8") == "google-site-verification: googledc87081f309c16cf.html"
+
+
 @pytest.mark.django_db
 def test_signup_creates_customer_and_blocks_duplicates(client):
     resp = client.post(

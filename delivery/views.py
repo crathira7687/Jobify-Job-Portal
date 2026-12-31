@@ -30,6 +30,13 @@ def index(request):
     return render(request, 'delivery/index.html')
 
 
+def google_site_verification(request):
+    return HttpResponse(
+        'google-site-verification: googledc87081f309c16cf.html',
+        content_type='text/html; charset=utf-8',
+    )
+
+
 # Admin Home Page
 def admin_home(request):
     return render(request, 'delivery/admin_home.html')
